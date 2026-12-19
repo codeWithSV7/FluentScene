@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+.ruff_cache
+.env*
+*.sqlite3*
+.local-key
+collected
+docs
+tools

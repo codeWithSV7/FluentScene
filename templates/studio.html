@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluentScene · Speaking practice</title>
+<link rel="icon" href="{% static 'mark.svg' %}"><link rel="stylesheet" href="{% static 'app.css' %}">
+<script defer src="{% static 'app.js' %}"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#practice" class="brand"><img alt="" src="/static/mark.svg" width="38">FluentScene</a>
+<nav aria-label="Main navigation"></nav>
+<div class="profile">
+<button id="person" aria-label="Account menu" aria-expanded="false"></button>
+<div id="menu" hidden>
+<a href="#settings"><svg class="icon"><use href="/static/icons.svg#settings"/></svg> Preferences</a>
+<form method="post" action="/logout/">{% csrf_token %}<button><svg class="icon"><use href="/static/icons.svg#log-out"/></svg> Sign out</button></form>
+</div></div>
+</div></header>
+<main id="app" class="wrap"><p>Opening your studio…</p></main>
+<div role="status" id="status" hidden></div>
+<noscript>Enable JavaScript for the video player and coaching tools.</noscript>
+</body></html>

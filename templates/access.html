@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if joining %}Join{% else %}Sign in to{% endif %} FluentScene</title>
+<link rel="icon" href="{% static 'mark.svg' %}"><link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body class="entry">
+<main class="gate">
+<section class="entrance">
+<a href="/" class="brand"><img src="/static/mark.svg" alt="" width="38">FluentScene</a>
+<div class="access">
+{% if limited %}<h1>Take a short break</h1><p>Please try again in five minutes.</p><a href="/login/">Return to sign in</a>
+{% else %}
+<h1>{% if joining %}Meet your coach{% else %}Welcome back{% endif %}</h1>
+<p>{% if joining %}Tell Mira what you’d like to practise.{% else %}Sign in to practise spoken English with Mira.{% endif %}</p>
+<form method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="fieldset">
+{% for field in form %}
+<div class="field {{field.name}}"><label for="{{field.id_for_label}}">{{field.label}}</label>{{field}}
+{% if field.name == 'password1' %}<small>Use at least 8 characters. Avoid common or all-numeric passwords.</small>{% endif %}
+{{field.errors}}</div>
+{% endfor %}
+</div>
+<button class="primary wide">{% if joining %}Create account{% else %}Sign in{% endif %} <svg class="icon"><use href="/static/icons.svg#arrow-right"/></svg></button>
+</form>
+<p class="switch">{% if joining %}Already have an account? <a href="/login/">Sign in</a>{% else %}New to FluentScene? <a href="/register/">Create account</a>{% endif %}</p>
+{% endif %}
+</div>
+</section>
+<section class="feature">
+<div class="poster-stack"><img src="/static/films/coffee.webp" alt="Two people discussing a coffee order" class="scene-cover"><div class="bubble"><img src="/static/mira.svg" alt=""> How would you ask for a replacement?</div></div>
+<div><h2>Real situations.<br>In your own words.</h2><p>Watch a 30-second scene. Tell Mira what happened and find a more natural way to say it.</p></div>
+</section>
+</main>
+</body></html>
